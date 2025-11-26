@@ -4,16 +4,41 @@ $(window).load(function(){
 });
 $('document').ready(function(){
 		var vw;
+
+		function positionBalloonsFinal() {
+			var isMobile = $(window).width() < 768;
+			$('#b1,#b2,#b3,#b4,#b5,#b6,#b7,#b11,#b22,#b33,#b44,#b55,#b66,#b77').stop();
+
+			if (isMobile) {
+				// Spread evenly across width using percentages, below the banner
+				var topPosMobile = 220;
+				var positions = [5, 19, 33, 47, 61, 75, 89]; // H B D N I B U
+
+				$('#b11').animate({ top: topPosMobile, left: positions[0] + '%' }, 500);
+				$('#b22').animate({ top: topPosMobile, left: positions[1] + '%' }, 500);
+				$('#b33').animate({ top: topPosMobile, left: positions[2] + '%' }, 500);
+				$('#b44').animate({ top: topPosMobile, left: positions[3] + '%' }, 500);
+				$('#b55').animate({ top: topPosMobile, left: positions[4] + '%' }, 500);
+				$('#b66').animate({ top: topPosMobile, left: positions[5] + '%' }, 500);
+				$('#b77').animate({ top: topPosMobile, left: positions[6] + '%' }, 500);
+			} else {
+				// Desktop / tablet: keep original centered layout
+				vw = $(window).width() / 2;
+				var topPosDesktop = 240;
+				var gapDesktop = 100;
+
+				$('#b11').animate({ top: topPosDesktop, left: vw - 3 * gapDesktop }, 500);
+				$('#b22').animate({ top: topPosDesktop, left: vw - 2 * gapDesktop }, 500);
+				$('#b33').animate({ top: topPosDesktop, left: vw - 1 * gapDesktop }, 500);
+				$('#b44').animate({ top: topPosDesktop, left: vw - 0 * gapDesktop }, 500);
+				$('#b55').animate({ top: topPosDesktop, left: vw + 1 * gapDesktop }, 500);
+				$('#b66').animate({ top: topPosDesktop, left: vw + 2 * gapDesktop }, 500);
+				$('#b77').animate({ top: topPosDesktop, left: vw + 3 * gapDesktop }, 500);
+			}
+		}
+
 		$(window).resize(function(){
-			 vw = $(window).width()/2;
-			$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
-			$('#b11').animate({top:240, left: vw-350},500);
-			$('#b22').animate({top:240, left: vw-250},500);
-			$('#b33').animate({top:240, left: vw-150},500);
-			$('#b44').animate({top:240, left: vw-50},500);
-			$('#b55').animate({top:240, left: vw+50},500);
-			$('#b66').animate({top:240, left: vw+150},500);
-			$('#b77').animate({top:240, left: vw+250},500);
+			positionBalloonsFinal();
 		});
 
 	$('#turn_on').click(function(){
@@ -140,8 +165,6 @@ $('document').ready(function(){
 
 		
 	$('#wish_message').click(function(){
-		 vw = $(window).width()/2;
-
 		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
 		$('#b1').attr('id','b11');
 		$('#b2').attr('id','b22')
@@ -150,13 +173,8 @@ $('document').ready(function(){
 		$('#b5').attr('id','b55')
 		$('#b6').attr('id','b66')
 		$('#b7').attr('id','b77')
-		$('#b11').animate({top:240, left: vw-350},500);
-		$('#b22').animate({top:240, left: vw-250},500);
-		$('#b33').animate({top:240, left: vw-150},500);
-		$('#b44').animate({top:240, left: vw-50},500);
-		$('#b55').animate({top:240, left: vw+50},500);
-		$('#b66').animate({top:240, left: vw+150},500);
-		$('#b77').animate({top:240, left: vw+250},500);
+
+		positionBalloonsFinal();
 		$('.balloons').css('opacity','0.9');
 		$('.balloons h2').fadeIn(3000);
 		$(this).fadeOut('slow').delay(3000).promise().done(function(){
