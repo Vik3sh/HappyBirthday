@@ -1357,9 +1357,9 @@ audio {
 	.navbar.navbar-fixed-bottom .btn-primary {
 		display: block;
 		width: 100%;
-		margin-bottom: 8px;
-		font-size: 14px;
-		padding: 14px 20px;
+		margin-bottom: 10px;
+		font-size: 16px;
+		padding: 18px 22px;
 	}
 
 	.navbar.navbar-fixed-bottom .col-md-6 {
